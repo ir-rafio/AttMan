@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Teacher</title>
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="teacher.css">
+  <link rel="stylesheet" href="sheet.css">
+  <link rel="stylesheet" href="slips.css">
+</head>
+<body>
+  <svg hidden>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-out" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="icon-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10a8 8 0 1 1-.4 4"/></symbol>
+    <symbol id="icon-all" viewBox="0 0 24 24"><path d="M2 13l4 4 8-9M12 16l1.5 1.5L22 8"/></symbol>
+    <symbol id="icon-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z"/></symbol>
+    <symbol id="icon-chalk" viewBox="0 0 24 24"><path fill="currentColor" d="M18.3 2.8a2 2 0 0 1 2.9 2.9L10 17l-3-3z"/><path d="M3 20.5c2.5-2 4 1 6.5 0s4-1.5 6.5 0"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></symbol>
+    <symbol id="icon-people" viewBox="0 0 24 24"><path d="M13 8a4 4 0 1 1-8 0a4 4 0 0 1 8 0M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></symbol>
+  </svg>
+
+  <main id="login" hidden>
+    <form id="login-form" class="card">
+      <h1>Teacher login</h1>
+      <label>Admin key<input id="key" type="password" autocomplete="current-password" required></label>
+      <button id="log-in" class="btn main" type="submit">Log in</button>
+      <p id="login-status" class="warn" role="status"></p>
+    </form>
+  </main>
+
+  <main id="failed" hidden>
+    <div id="notice" class="card result" role="alert">
+      <p id="notice-text"></p>
+      <div id="notice-stamp"></div>
+    </div>
+    <div class="right">
+      <button id="failed-log-out" class="btn" type="button"><svg aria-hidden="true"><use href="#icon-out"/></svg>Log out</button>
+      <a class="btn" href="#" aria-label="Back" data-tip="Back"><svg aria-hidden="true"><use href="#icon-back"/></svg></a>
+      <button id="retry" class="btn main" type="button">Try again</button>
+    </div>
+  </main>
+
+  <main id="home" hidden>
+    <div class="tools">
+      <h1><svg aria-hidden="true"><use href="#icon-chalk"/></svg>AttMan</h1>
+      <button id="log-out" class="btn" type="button"><svg aria-hidden="true"><use href="#icon-out"/></svg>Log out</button>
+    </div>
+    <section aria-labelledby="courses-title">
+      <div class="tools">
+        <h2 id="courses-title">Courses</h2>
+        <button id="add-course" class="btn" type="button"><svg aria-hidden="true"><use href="#icon-plus"/></svg>Add course</button>
+      </div>
+      <ul id="course-list" class="card"></ul>
+      <p id="no-courses" class="card" hidden>There are no courses yet.</p>
+    </section>
+    <section aria-labelledby="students-title">
+      <div class="tools">
+        <h2 id="students-title">Students</h2>
+        <button id="add-students" class="btn" type="button"><svg aria-hidden="true"><use href="#icon-people"/></svg>Add students</button>
+      </div>
+      <input id="student-search" type="search" placeholder="Search by ID or name" aria-label="Search students" autocomplete="off">
+      <div id="roster" class="card" tabindex="0" role="region" aria-labelledby="students-title">
+        <table>
+          <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Courses</th><th><span class="hidden-text">Edit</span></th></tr></thead>
+          <tbody id="student-list"></tbody>
+        </table>
+      </div>
+      <p id="no-students" class="card" role="status" hidden></p>
+    </section>
+  </main>
+
+  <main id="record" hidden>
+    <div id="record-tools" class="tools">
+      <a id="back" class="btn" href="#" aria-label="Back" data-tip="Back"><svg aria-hidden="true"><use href="#icon-back"/></svg></a>
+      <h1 id="title"></h1>
+      <button id="add-class" class="btn" type="button"><svg aria-hidden="true"><use href="#icon-plus"/></svg>Add class</button>
+      <button id="enroll" class="btn" type="button"><svg aria-hidden="true"><use href="#icon-people"/></svg>Enroll students</button>
+      <button id="export" class="btn" type="button"><svg aria-hidden="true"><use href="#icon-down"/></svg>Export CSV</button>
+    </div>
+    <p id="empty" class="card" hidden>This course is empty. Use "Enroll students" and "Add class" to start.</p>
+    <div id="sheet" class="card" tabindex="0" role="region" aria-label="Attendance">
+      <table>
+        <thead id="head"></thead>
+        <tbody id="body"></tbody>
+      </table>
+    </div>
+    <div id="save">
+      <p id="save-status" role="status"></p>
+      <div id="selection" role="toolbar" aria-label="Selected cells" hidden>
+        <span id="picked" role="status"></span>
+        <button class="btn ok" type="button" data-set="OK" data-tip="Press O"><i class="box ok"></i><b>OK</b></button>
+        <button class="btn late" type="button" data-set="LATE" data-tip="Press L"><i class="box late"></i><b>Late</b></button>
+        <button class="btn excused" type="button" data-set="EXCUSED" data-tip="Press E"><i class="box excused"></i><b>Excused</b></button>
+        <button class="btn absent" type="button" data-set="" data-tip="Press A"><i class="box absent"></i><b>Absent</b></button>
+        <button class="btn" type="button" data-set="reset" data-tip="Press Delete"><svg aria-hidden="true"><use href="#icon-reset"/></svg>Reset</button>
+        <button class="btn" type="button" data-set="none" aria-label="Deselect" data-tip="Deselect (Esc)"><svg aria-hidden="true"><use href="#icon-cross"/></svg></button>
+      </div>
+      <button id="reset-all" class="btn" type="button" disabled><svg aria-hidden="true"><use href="#icon-reset"/></svg>Reset all</button>
+      <button id="submit" class="btn main" type="button" disabled>Submit</button>
+    </div>
+    <div id="reset-toast" class="toast" role="status" hidden>Changes reset <button id="undo-reset" class="btn" type="button">Undo</button></div>
+  </main>
+
+  <main id="slips" hidden>
+    <div class="tools">
+      <button id="slips-back" class="btn" type="button" aria-label="Back" data-tip="Back"><svg aria-hidden="true"><use href="#icon-back"/></svg></button>
+      <h1 id="slips-title"></h1>
+      <button id="print" class="btn main" type="button"><svg aria-hidden="true"><use href="#icon-print"/></svg>Print</button>
+      <p id="slips-info"></p>
+    </div>
+    <div id="pages" tabindex="0" role="region" aria-label="Slip preview"></div>
+  </main>
+
+  <dialog id="course-box" aria-labelledby="course-box-title">
+    <h2 id="course-box-title">Add course</h2>
+    <form id="course-form">
+      <label>Name<input id="course-name" placeholder="CSE 101 Introduction to Programming" required></label>
+      <label>Description (optional)<input id="course-about" placeholder="Fall 2026"></label>
+      <p id="course-status" class="warn" role="status"></p>
+      <div class="right">
+        <button class="btn" type="button" data-close>Cancel</button>
+        <button id="course-add" class="btn main" type="submit">Add course</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="class-box" aria-labelledby="class-box-title">
+    <h2 id="class-box-title">Add class</h2>
+    <form id="class-form">
+      <label>Name<input id="class-name" required></label>
+      <div class="columns">
+        <label>Date<input id="class-date" type="date" min="2000-01-01" required></label>
+        <label>More weekly classes<span class="plus"><input id="class-more" type="number" min="0" max="30" step="1" required></span></label>
+      </div>
+      <p id="class-summary" class="muted" role="status"></p>
+      <div class="right">
+        <button class="btn" type="button" data-close>Cancel</button>
+        <button id="class-add" class="btn main" type="submit">Add class</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="students-box" class="wide" aria-labelledby="students-box-title">
+    <h2 id="students-box-title">Add students</h2>
+    <form id="students-form">
+      <label>One student per line: ID, then name<textarea id="students-text" rows="5" spellcheck="false" placeholder="001234021, Student Twenty-One&#10;001234022, Student Twenty-Two"></textarea></label>
+      <p class="muted">You can paste two columns from a spreadsheet.</p>
+      <div id="students-view" class="view" tabindex="0" role="region" aria-label="Students to add" hidden><table id="students-table" class="checked"></table></div>
+      <p id="students-status" class="warn" role="status"></p>
+      <div class="right">
+        <button class="btn" type="button" data-close>Close</button>
+        <button id="students-add" class="btn main" type="submit">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="student-box" aria-labelledby="student-box-title">
+    <h2 id="student-box-title">Edit student</h2>
+    <form id="student-form">
+      <p id="student-id" class="muted"></p>
+      <label>Name<input id="student-name" autocomplete="off" required></label>
+      <p id="student-details" class="muted"></p>
+      <p id="student-status" class="warn" role="status"></p>
+      <div class="right">
+        <button id="student-remove" class="btn" type="button">Remove</button>
+        <button class="btn" type="button" data-close>Cancel</button>
+        <button id="student-save" class="btn main" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="remove-box" aria-labelledby="remove-box-title">
+    <h2 id="remove-box-title"></h2>
+    <p id="remove-text" class="warn"></p>
+    <p id="remove-status" class="warn" role="status"></p>
+    <div class="right">
+      <button class="btn" type="button" data-close>Go back</button>
+      <button id="remove-confirm" class="btn main" type="button">Yes, remove</button>
+    </div>
+  </dialog>
+
+  <dialog id="enroll-box" class="wide" aria-labelledby="enroll-box-title">
+    <h2 id="enroll-box-title">Enroll students</h2>
+    <form id="enroll-form">
+      <label>Student IDs<textarea id="enroll-text" rows="5" spellcheck="false" placeholder="001234001&#10;001234002"></textarea></label>
+      <div id="enroll-view" class="view" tabindex="0" role="region" aria-label="Students to enroll" hidden><table id="enroll-table" class="checked"></table></div>
+      <p id="enroll-status" class="warn" role="status"></p>
+      <div class="right">
+        <button class="btn" type="button" data-close>Close</button>
+        <button id="enroll-add" class="btn main" type="submit">Enroll</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="review-box" aria-labelledby="review-box-title">
+    <h2 id="review-box-title">Submit these changes?</h2>
+    <ul id="review-list"></ul>
+    <p id="review-warning" class="warn"></p>
+    <p id="review-note" class="muted" hidden>Attendance of unenrolled students comes back if you enroll them again.</p>
+    <div class="right">
+      <button class="btn" type="button" data-close>Go back</button>
+      <button id="review-submit" class="btn main" type="button">Yes, submit</button>
+    </div>
+  </dialog>
+
+  <dialog id="conflict-box" aria-labelledby="conflict-box-title">
+    <h2 id="conflict-box-title">Nothing was saved yet</h2>
+    <p id="conflict-text"></p>
+    <ul id="conflict-list"></ul>
+    <div class="right"><button class="btn main" type="button" data-close>OK</button></div>
+  </dialog>
+
+  <dialog id="leave-box" aria-labelledby="leave-box-title">
+    <h2 id="leave-box-title">Leave without submitting?</h2>
+    <p id="leave-text" class="warn"></p>
+    <div class="right">
+      <button class="btn" type="button" data-close>Stay here</button>
+      <button id="leave" class="btn main" type="button">Leave</button>
+    </div>
+  </dialog>
+
+  <dialog id="export-box" class="wide" aria-labelledby="export-box-title">
+    <h2 id="export-box-title">Export CSV</h2>
+    <p id="export-name" class="muted"></p>
+    <div class="view" tabindex="0" role="region" aria-label="CSV preview"><table id="export-table"></table></div>
+    <p id="export-note" class="note" hidden></p>
+    <p class="muted">In Excel, import the ID column as text to keep the leading zeros.</p>
+    <div class="right">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button id="export-save" class="btn main" type="button"><svg aria-hidden="true"><use href="#icon-down"/></svg>Export</button>
+    </div>
+  </dialog>
+
+  <dialog id="slips-box" aria-labelledby="slips-box-title">
+    <h2 id="slips-box-title">Print slips</h2>
+    <form id="slips-form">
+      <p id="slips-class" class="muted"></p>
+      <div id="again" hidden>
+        <p id="again-text"></p>
+        <button id="again-print" class="btn" type="button">Print again</button>
+      </div>
+      <div class="columns">
+        <label>OK<input id="slips-ok" type="number" min="0" max="500" required></label>
+        <label>Late<input id="slips-late" type="number" min="0" max="500" required></label>
+        <label>Excused<input id="slips-excused" type="number" min="0" max="500" required></label>
+      </div>
+      <label>Slips expire<input id="slips-expiry" type="datetime-local" required></label>
+      <p id="slips-note" class="note" hidden>Submit first to use the new class name or date.</p>
+      <p id="slips-summary" class="muted" role="status"></p>
+      <p id="slips-warning" class="warn" role="status"></p>
+      <div class="right">
+        <button class="btn" type="button" data-close>Cancel</button>
+        <button id="slips-create" class="btn main" type="submit">Create slips</button>
+      </div>
+    </form>
+  </dialog>
+
+  <p id="loading-note" class="hidden-text" role="status"></p>
+  <p id="loading-toast" class="toast" role="status"></p>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="tip" role="tooltip" hidden></div>
+
+  <script src="../config.js"></script>
+  <script src="../api.js"></script>
+  <script src="../page.js"></script>
+  <script src="qr.js"></script>
+  <script src="common.js"></script>
+  <script src="skeletons.js"></script>
+  <script src="record.js"></script>
+  <script src="sheet.js"></script>
+  <script src="selection.js"></script>
+  <script src="saving.js"></script>
+  <script src="export.js"></script>
+  <script src="adding.js"></script>
+  <script src="student-lists.js"></script>
+  <script src="students.js"></script>
+  <script src="slips.js"></script>
+  <script src="teacher.js"></script>
+</body>
+</html>

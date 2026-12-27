@@ -1,0 +1,7 @@
+temp/
+.env
+*.pdf
+*.csv
+.venv/
+__pycache__/
+output/

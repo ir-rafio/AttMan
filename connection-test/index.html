@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connection test</title>
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <h1>Connection test</h1>
+    <p id="result" class="card"><i class="ghost" style="--w: 90%"></i></p>
+  </main>
+  <p id="loading-toast" class="toast" role="status">Testing…</p>
+  <script src="../config.js"></script>
+  <script src="../api.js"></script>
+  <script>
+    const result = document.getElementById('result');
+    const toast = document.getElementById('loading-toast');
+    sendRequest('getToken', { token: 'connection-test-token' }).then(
+      () => { result.textContent = 'FAILED: a made-up token was accepted.'; },
+      (error) => {
+        result.textContent = error.code === 'INVALID_TOKEN'
+          ? 'PASSED: this page can reach the Apps Script and read its answer.'
+          : `FAILED: ${error.code}: ${error.message}`;
+      },
+    ).finally(() => { toast.textContent = ''; });
+  </script>
+</body>
+</html>

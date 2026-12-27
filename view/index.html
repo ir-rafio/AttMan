@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151614">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Attendance record</title>
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <div id="skeleton" class="skeleton">
+      <div aria-hidden="true">
+        <div class="top">
+          <h1><i class="ghost" style="--w: 55%"></i></h1>
+          <p><i class="ghost" style="--w: 35%"></i></p>
+          <p><i class="ghost" style="--w: 13.5rem"></i> <i class="ghost" style="--w: 4.5rem"></i></p>
+          <div class="marks"><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span><span><i class="box ghost"></i></span></div>
+          <dl class="counts">
+            <div><span class="box ghost"></span><dd><i class="ghost" style="--w: 0.6rem"></i></dd><dt><i class="ghost" style="--w: 1.3rem"></i></dt></div>
+            <div><span class="box ghost"></span><dd><i class="ghost" style="--w: 0.6rem"></i></dd><dt><i class="ghost" style="--w: 1.8rem"></i></dt></div>
+            <div><span class="box ghost"></span><dd><i class="ghost" style="--w: 0.6rem"></i></dd><dt><i class="ghost" style="--w: 3.4rem"></i></dt></div>
+            <div><span class="box ghost"></span><dd><i class="ghost" style="--w: 0.6rem"></i></dd><dt><i class="ghost" style="--w: 2.9rem"></i></dt></div>
+          </dl>
+        </div>
+        <div class="stub">
+          <ol class="classes">
+            <li><time><i class="ghost" style="--w: 2.9rem"></i></time><span><i class="ghost" style="--w: 45%"></i></span><b><i class="ghost" style="--w: 4.4rem"></i></b></li>
+            <li><time><i class="ghost" style="--w: 2.9rem"></i></time><span><i class="ghost" style="--w: 70%"></i></span><b><i class="ghost" style="--w: 1.6rem"></i></b></li>
+            <li><time><i class="ghost" style="--w: 2.9rem"></i></time><span><i class="ghost" style="--w: 50%"></i></span><b><i class="ghost" style="--w: 1.6rem"></i></b></li>
+            <li><time><i class="ghost" style="--w: 2.9rem"></i></time><span><i class="ghost" style="--w: 60%"></i></span><b><i class="ghost" style="--w: 3.8rem"></i></b></li>
+            <li><time><i class="ghost" style="--w: 2.9rem"></i></time><span><i class="ghost" style="--w: 52%"></i></span><b><i class="ghost" style="--w: 1.6rem"></i></b></li>
+            <li><time><i class="ghost" style="--w: 2.9rem"></i></time><span><i class="ghost" style="--w: 46%"></i></span><b><i class="ghost" style="--w: 3.2rem"></i></b></li>
+            <li><time><i class="ghost" style="--w: 2.9rem"></i></time><span><i class="ghost" style="--w: 40%"></i></span><b><i class="ghost" style="--w: 1.6rem"></i></b></li>
+            <li><time><i class="ghost" style="--w: 2.9rem"></i></time><span><i class="ghost" style="--w: 56%"></i></span><b><i class="ghost" style="--w: 1.6rem"></i></b></li>
+          </ol>
+        </div>
+      </div>
+      <p class="hidden-text" role="status">Loading…</p>
+    </div>
+    <div id="notice" class="card result" role="status" hidden>
+      <p id="notice-text"></p>
+      <div id="notice-stamp"></div>
+    </div>
+    <div id="record" hidden>
+      <section class="top">
+        <h1 id="name"></h1>
+        <p id="id" class="muted"></p>
+        <p id="course" class="muted"></p>
+        <div id="marks" class="marks" aria-hidden="true"></div>
+        <dl class="counts">
+          <div><span class="box ok"></span><dd id="ok"></dd><dt>OK</dt></div>
+          <div><span class="box late"></span><dd id="late"></dd><dt>Late</dt></div>
+          <div><span class="box excused"></span><dd id="excused"></dd><dt>Excused</dt></div>
+          <div><span class="box absent"></span><dd id="absent"></dd><dt>Absent</dt></div>
+        </dl>
+      </section>
+      <section class="stub">
+        <ol id="classes" class="classes"></ol>
+      </section>
+    </div>
+    <a id="next" class="next" hidden></a>
+  </main>
+  <p id="loading-toast" class="toast" role="status"></p>
+  <script src="../config.js"></script>
+  <script src="../api.js"></script>
+  <script src="../page.js"></script>
+  <script src="view.js"></script>
+</body>
+</html>

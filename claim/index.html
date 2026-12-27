@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151614">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Record attendance</title>
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <div id="skeleton" class="skeleton">
+      <div aria-hidden="true">
+        <div class="top">
+          <h1><i class="ghost" style="--w: 88%"></i> <i class="ghost" style="--w: 55%"></i></h1>
+          <p><i class="ghost" style="--w: 40%"></i></p>
+          <p><i class="ghost" style="--w: 48%"></i></p>
+          <p class="type"><i class="ghost" style="--w: 2rem"></i></p>
+        </div>
+        <div class="stub">
+          <label><i class="ghost" style="--w: 45%"></i></label>
+          <i class="ghost block" style="--w: 100%"></i>
+          <div class="submit-space"><i class="ghost block" style="--w: 100%"></i></div>
+        </div>
+      </div>
+      <p class="hidden-text" role="status">Loading…</p>
+    </div>
+    <div id="slip" hidden>
+      <section id="info" class="top" hidden>
+        <h1 id="course"></h1>
+        <p id="class" class="muted"></p>
+        <p id="date" class="muted"></p>
+        <p id="type" class="type"></p>
+      </section>
+      <section class="stub">
+        <form id="form" hidden>
+          <label for="search">Select your ID</label>
+          <div class="picker">
+            <input id="search" type="text" role="combobox" autocomplete="off" spellcheck="false"
+              aria-controls="options" aria-expanded="false" aria-autocomplete="list">
+            <div id="options" class="options" role="listbox" aria-label="Students" hidden></div>
+          </div>
+          <button id="submit" class="submit" disabled>Submit</button>
+        </form>
+        <div id="ticket" tabindex="-1" hidden>
+          <div id="question" class="question">
+            <p class="name">Are you sure?</p>
+            <p class="muted">You cannot change this later.</p>
+            <p class="muted">Your ID and the time are saved for your teacher.</p>
+          </div>
+          <div class="result">
+            <div>
+              <p id="chosen-name" class="name"></p>
+              <p id="chosen-id" class="muted"></p>
+            </div>
+            <div id="stamp"></div>
+          </div>
+          <p id="progress" class="warn" role="status"></p>
+          <div id="actions" class="actions">
+            <button id="cancel" class="cancel" type="button"></button>
+            <button id="confirm-button" class="submit" type="button"></button>
+          </div>
+        </div>
+        <div id="notice" class="result" role="status" hidden>
+          <p id="notice-text"></p>
+          <div id="notice-stamp"></div>
+        </div>
+        <p id="message" class="warn" role="status" hidden></p>
+      </section>
+    </div>
+    <a id="next" class="next" hidden></a>
+  </main>
+  <p id="loading-toast" class="toast" role="status"></p>
+  <script src="../config.js"></script>
+  <script src="../api.js"></script>
+  <script src="../page.js"></script>
+  <script src="claim.js"></script>
+</body>
+</html>
